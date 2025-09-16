@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영등포구 자원순환 세미나</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Fresh & Vibrant -->
+    <!-- Application Structure Plan: This SPA is designed as an engaging, single-page infographic to promote the seminar. The structure follows a logical narrative: 1. Hook (Hero section with key info), 2. Why it matters (Purpose), 3. What to expect (Program Timeline), 4. Transparency (Budget chart), 5. Benefits (Expected effects), and 6. Call to Action. This user-centric flow is designed to build interest and encourage registration, which is more effective than the original document's formal layout. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Budget data -> Goal: Inform/Compare -> Viz: Donut Chart -> Interaction: Hover to see tooltips with values -> Justification: A donut chart provides an intuitive visual breakdown of financial allocations, promoting transparency and trust more effectively than a table -> Library/Method: Chart.js (Canvas).
+        - Report Info: Program Schedule -> Goal: Organize/Change -> Viz: Vertical Timeline -> Interaction: Users scroll to follow the event flow -> Justification: A timeline is a natural and visually compelling way to present a time-based schedule, making the seminar's structure easy to understand -> Library/Method: HTML/CSS with Tailwind.
+        - Report Info: Purpose and Effects -> Goal: Inform -> Viz: Styled cards with icons -> Interaction: N/A -> Justification: Breaks down key information into scannable, visually appealing cards, which enhances readability and message retention compared to plain text blocks -> Library/Method: HTML/CSS with Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+         @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-[#011627] mb-3">자원순환, 더 나은 내일을 위한 첫걸음</h1>
+            <p class="text-lg md:text-xl text-gray-600">
+                일상 속 작은 실천으로 지속 가능한 영등포를 함께 만들어요.
+            </p>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-gray-50 p-4 rounded-lg flex items-center justify-center gap-4">
+                    <span class="text-2xl">📅</span>
+                    <span class="font-semibold">2025년 11월 28일 (금) 14:00</span>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg flex items-center justify-center gap-4">
+                    <span class="text-2xl">📍</span>
+                    <span class="font-semibold">영등포구 컨벤션홀</span>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg flex items-center justify-center gap-4">
+                    <span class="text-2xl">👥</span>
+                    <span class="font-semibold">영등포구민 50명 (무료)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+
+        <section class="mb-20 text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4 text-[#011627]">왜 자원순환이 중요한가요?</h2>
+            <p class="text-lg text-gray-600">
+                심각해지는 환경 문제에 대응하고 지속 가능한 미래를 만들기 위해, 올바른 분리배출과 자원 재활용은 이제 선택이 아닌 필수입니다. 이번 세미나는 구민 여러분의 인식을 높이고 생활 속 실천을 돕기 위해 마련되었습니다.
+            </p>
+        </section>
+
+        <section class="mb-20 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 text-[#011627]">세미나 프로그램</h2>
+            <div class="relative border-l-4 border-[#2EC4B6] ml-6 pl-10">
+                
+                <div class="flex items-start gap-4 pb-10">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl text-white bg-[#2EC4B6] border-4 border-white shadow-md -ml-6">💬</div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm text-[#2EC4B6]">14:00 ~ 14:10</p>
+                        <h3 class="text-xl font-bold mt-1">개회 및 환영사</h3>
+                        <p class="text-gray-600">세미나의 시작을 알립니다.</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-4 pb-10">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl text-white bg-[#2EC4B6] border-4 border-white shadow-md -ml-6">🌍</div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm text-[#2EC4B6]">14:10 ~ 15:00</p>
+                        <h3 class="text-xl font-bold mt-1">[특강] 자원순환, 왜 중요할까?</h3>
+                        <p class="text-gray-600">외부 전문 강사와 함께 자원순환의 중요성을 알아봅니다.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 pb-10">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl text-white bg-[#2EC4B6] border-4 border-white shadow-md -ml-6">🏛️</div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm text-[#2EC4B6]">15:00 ~ 15:30</p>
+                        <h3 class="text-xl font-bold mt-1">영등포구 자원순환 정책 소개</h3>
+                        <p class="text-gray-600">우리 구의 재활용 정책과 현황을 공유합니다.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 pb-10">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl text-white bg-[#2EC4B6] border-4 border-white shadow-md -ml-6">♻️</div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm text-[#2EC4B6]">15:30 ~ 16:30</p>
+                        <h3 class="text-xl font-bold mt-1">재활용 분리배출 심화 교육</h3>
+                        <p class="text-gray-600">헷갈리는 분리배출 방법을 배우고 궁금증을 해결합니다.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 pb-10">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl text-white bg-[#2EC4B6] border-4 border-white shadow-md -ml-6">🎨</div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm text-[#2EC4B6]">16:30 ~ 17:00</p>
+                        <h3 class="text-xl font-bold mt-1">나만의 친환경 용품 만들기</h3>
+                        <p class="text-gray-600">자원순환을 직접 체험하는 시간입니다.</p>
+                    </div>
+                </div>
+
+                 <div class="flex items-start gap-4 pb-2">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl text-white bg-[#2EC4B6] border-4 border-white shadow-md -ml-6">🤝</div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm text-[#2EC4B6]">17:00 ~ 17:10</p>
+                        <h3 class="text-xl font-bold mt-1">네트워킹 및 폐회</h3>
+                        <p class="text-gray-600">다과와 함께 소통하며 마무리합니다.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="mb-20 bg-white p-8 md:p-12 rounded-2xl shadow-lg">
+             <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-[#011627]">투명한 예산 공개</h2>
+                <p class="text-lg text-gray-600 mb-10">
+                    구민 여러분을 위해 마련된 이번 세미나의 총 예산 130만원은 다음과 같이 사용될 예정입니다. 모든 과정은 투명하게 운영됩니다.
+                </p>
+            </div>
+            <div class="chart-container">
+                <canvas id="budgetChart"></canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-12 text-[#011627]">세미나 기대 효과</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-lg shadow-md text-center border-t-4 border-[#FF9F1C]">
+                    <div class="text-4xl mb-4">💡</div>
+                    <h3 class="text-xl font-bold mb-2">환경 인식 제고</h3>
+                    <p class="text-gray-600">환경 보호의 중요성을 깨닫고 인식을 새롭게 합니다.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md text-center border-t-4 border-[#2EC4B6]">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="text-xl font-bold mb-2">자원순환 실천</h3>
+                    <p class="text-gray-600">올바른 분리배출 방법을 배워 일상에서 실천합니다.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md text-center border-t-4 border-[#E71D36]">
+                    <div class="text-4xl mb-4">🙌</div>
+                    <h3 class="text-xl font-bold mb-2">시민 참여 유도</h3>
+                    <p class="text-gray-600">지속 가능한 영등포를 만드는 데 자발적으로 참여합니다.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-[#011627] text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p class="font-bold text-lg">지금 바로 사전 접수하세요!</p>
+            <p class="text-gray-300 mt-2">참가 신청은 영등포구청 홈페이지에서 가능합니다.</p>
+             <p class="text-sm text-gray-400 mt-6">영등포구청 총무과</p>
+        </div>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('budgetChart').getContext('2d');
+        const budgetData = {
+            labels: ['기념품', '강사료', '다과비', '체험 활동 재료비', '인쇄비'],
+            datasets: [{
+                data: [500000, 300000, 200000, 200000, 100000],
+                backgroundColor: [
+                    '#FF9F1C',
+                    '#2EC4B6',
+                    '#AED9E0',
+                    '#B8EBD0',
+                    '#F0F4F8'
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 4,
+                hoverOffset: 10,
+            }]
+        };
+        const budgetChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: budgetData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 14,
+                                family: "'Noto Sans KR', sans-serif"
+                            },
+                            padding: 20,
+                            color: '#011627'
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                             title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            },
+                            label: function(context) {
+                                let value = context.parsed;
+                                return ' ' + new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' }).format(value);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
